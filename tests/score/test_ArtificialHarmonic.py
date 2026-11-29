@@ -219,10 +219,19 @@ def test_ArtificialHarmonic_15():
 
 def test_ArtificialHarmonic_16():
     harm = auxjad.ArtificialHarmonic(r"<a d'>1")
-    abjad.attach(abjad.Markup("test"), harm)
+    abjad.attach(abjad.Markup("foobar"), harm)
     harm.markup = "I."
-    with pytest.raises(Exception):
-        harm.markup = None
+    assert abjad.lilypond(harm) == abjad.String.normalize(r"""
+        \once \override TextScript.parent-alignment-X = 0
+        \once \override TextScript.self-alignment-X = 0
+        <
+            a
+            \tweak style #'harmonic
+            d'
+        >1
+        ^ \markup { I. }
+        - \markup { foobar }
+    """)
 
 
 def test_ArtificialHarmonic_17():

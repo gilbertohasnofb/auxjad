@@ -308,8 +308,7 @@ class ListLooper(_LooperParent):
         [123, "foo", (3, 4)]
 
         This also includes Abjad's types. Abjad's exclusive membership
-        requirement is respected since each call returns a
-        :func:`copy.deepcopy` of the window. The same is true to the
+        requirement is respected. The same is true to the
         :meth:`output_all` method.
 
         >>> import abjad
@@ -374,11 +373,11 @@ class ListLooper(_LooperParent):
         ..  figure:: ../_images/ListLooper-kvxaoz53y5f.png
     """
 
-    # ---------- CLASS VARIABLES ----------
+    # -------------------------------------- CLASS VARIABLES ---------------------------------------
 
     __slots__ = "_end_with_max_n_elements"
 
-    # ---------- INITIALISER ----------
+    # ---------------------------------------- INITIALISER -----------------------------------------
 
     def __init__(
         self,
@@ -405,7 +404,7 @@ class ListLooper(_LooperParent):
             process_on_first_call=process_on_first_call,
         )
 
-    # ---------- SPECIAL METHODS ----------
+    # -------------------------------------- SPECIAL METHODS ---------------------------------------
 
     def __repr__(self) -> str:
         r"""Returns interpreter representation of :attr:`contents`."""
@@ -415,7 +414,7 @@ class ListLooper(_LooperParent):
         r"""Returns a length of :attr:`contents`."""
         return len(self._contents)
 
-    # ---------- PUBLIC METHODS ----------
+    # --------------------------------------- PUBLIC METHODS ---------------------------------------
 
     def output_all(self) -> list[Any]:
         r"""
@@ -446,7 +445,7 @@ class ListLooper(_LooperParent):
             dummy_container.extend(self.__call__())
         return dummy_container[:]
 
-    # ---------- PRIVATE METHODS ----------
+    # -------------------------------------- PRIVATE METHODS ---------------------------------------
 
     def _slice_contents(self) -> None:
         r"""
@@ -458,7 +457,7 @@ class ListLooper(_LooperParent):
         end = self._head_position + self._window_size
         self._current_window = self._contents[start:end]
 
-    # ---------- PUBLIC PROPERTIES ----------
+    # ------------------------------------- PUBLIC PROPERTIES --------------------------------------
 
     @property
     def contents(self) -> list[Any]:
@@ -511,7 +510,7 @@ class ListLooper(_LooperParent):
             raise TypeError("'end_with_max_n_elements' must be 'bool'")
         self._end_with_max_n_elements = end_with_max_n_elements
 
-    # ---------- PRIVATE PROPERTIES ----------
+    # ------------------------------------- PRIVATE PROPERTIES -------------------------------------
 
     @property
     def _done(self) -> bool:

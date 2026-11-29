@@ -584,7 +584,7 @@ def auto_rewrite_meter(
         ..  figure:: ../_images/auto_rewrite_meter-cf09ysj16fo.png
 
         By automatically setting all ``fuse_across_groups_of_beats``,
-        ``fuse_quadruple_meter``, and  ``fuse_triple_meter` to ``False`` when
+        ``fuse_quadruple_meter``, and  ``fuse_triple_meter`` to ``False`` when
         ``boundary_depth`` is equal to or larger than ``1``, this function will
         not fuse those leaves against the required boundary depth.
 

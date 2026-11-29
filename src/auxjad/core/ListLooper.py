@@ -308,8 +308,7 @@ class ListLooper(_LooperParent):
         [123, "foo", (3, 4)]
 
         This also includes Abjad's types. Abjad's exclusive membership
-        requirement is respected since each call returns a
-        :func:`copy.deepcopy` of the window. The same is true to the
+        requirement is respected. The same is true to the
         :meth:`output_all` method.
 
         >>> import abjad

@@ -157,8 +157,8 @@ class _LooperParent:
         if not self._is_first_window or self._process_on_first_call:
             if self._repetition_chance == 0.0 or random.random() > self._repetition_chance:
                 step = self._step_size * random.randint(1, self._max_steps)
-                diretion = self._biased_choice(self._forward_bias)
-                self._head_position += step * diretion
+                direction = self._biased_choice(self._forward_bias)
+                self._head_position += step * direction
         self._is_first_window = False
 
     def _slice_contents(self) -> None:

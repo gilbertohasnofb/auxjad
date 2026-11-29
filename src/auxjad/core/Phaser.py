@@ -1418,8 +1418,8 @@ class Phaser:
         either forwards or backwards according to the forward bias.
         """
         step = self._step_size * random.randint(1, self._max_steps)
-        diretion = self._biased_choice(self._forward_bias)
-        self._pivot_point += step * diretion
+        direction = self._biased_choice(self._forward_bias)
+        self._pivot_point += step * direction
 
     def _make_music(self) -> None:
         r"""Applies the phasing process and handles the output container."""

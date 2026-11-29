@@ -199,7 +199,7 @@ class GeneticAlgorithm:
         None
     """
 
-    # ---------- CLASS VARIABLES ----------
+    # -------------------------------------- CLASS VARIABLES ---------------------------------------
 
     __slots__ = (
         "_target",
@@ -217,7 +217,7 @@ class GeneticAlgorithm:
         "_population",
     )
 
-    # ---------- INITIALISER ----------
+    # ---------------------------------------- INITIALISER -----------------------------------------
 
     def __init__(
         self,
@@ -252,7 +252,7 @@ class GeneticAlgorithm:
         self._population = None
         self._scores = None
 
-    # ---------- SPECIAL METHODS ----------
+    # -------------------------------------- SPECIAL METHODS ---------------------------------------
 
     def __repr__(self) -> str:
         r"""Returns interpreter representation of :attr:`target`."""
@@ -286,7 +286,7 @@ class GeneticAlgorithm:
         r"""Returns an iterator, allowing instances to be used as iterators."""
         return self
 
-    # ---------- PUBLIC METHODS ----------
+    # --------------------------------------- PUBLIC METHODS ---------------------------------------
 
     def reset(self) -> None:
         r"""Resets that genetic algorithm."""
@@ -294,7 +294,7 @@ class GeneticAlgorithm:
         self._population = None
         self._scores = None
 
-    # ---------- PRIVATE METHODS ----------
+    # -------------------------------------- PRIVATE METHODS ---------------------------------------
 
     def _generate_population(self) -> None:
         r"""
@@ -398,7 +398,7 @@ class GeneticAlgorithm:
                         mutated_individual[i] = random.choice(self._genes)
                 self._population[index] = mutated_individual
 
-    # ---------- PUBLIC PROPERTIES ----------
+    # ------------------------------------- PUBLIC PROPERTIES --------------------------------------
 
     @property
     def target(self) -> list:

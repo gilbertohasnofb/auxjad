@@ -371,7 +371,7 @@ class DeBruijnGenerator:
         ..  figure:: ../_images/DeBruijnGenerator-gPsjYD6RZm.png
     """
 
-    # ---------- CLASS VARIABLES ----------
+    # -------------------------------------- CLASS VARIABLES ---------------------------------------
 
     __slots__ = (
         "_contents",
@@ -388,7 +388,7 @@ class DeBruijnGenerator:
 
     _DE_BRUIJN_ALGORITHMS = ["pcr1", "pcr2"]
 
-    # ---------- INITIALISER ----------
+    # ---------------------------------------- INITIALISER -----------------------------------------
 
     def __init__(
         self,
@@ -430,7 +430,7 @@ class DeBruijnGenerator:
         self._last_selected_index_of_sequence = None
         self.reset()
 
-    # ---------- SPECIAL METHODS ----------
+    # -------------------------------------- SPECIAL METHODS ---------------------------------------
 
     def __repr__(self) -> str:
         r"""Returns interpreter representation of :attr:`contents`."""
@@ -500,7 +500,7 @@ class DeBruijnGenerator:
         del self._contents[key]
         self.reset()
 
-    # ---------- PUBLIC METHODS ----------
+    # --------------------------------------- PUBLIC METHODS ---------------------------------------
 
     def output_all(self) -> list[Any]:
         r"""
@@ -560,7 +560,7 @@ class DeBruijnGenerator:
         if not self._cyclic:
             self._sequence.extend(self._sequence[: self._order - 1])
 
-    # ---------- PRIVATE METHODS ----------
+    # -------------------------------------- PRIVATE METHODS ---------------------------------------
 
     def _generate_sequence(self) -> None:
         r"""
@@ -742,7 +742,7 @@ class DeBruijnGenerator:
         normalised_offset = self._offset % self.sequence_length
         self._sequence = self._sequence[normalised_offset:] + self._sequence[:normalised_offset]
 
-    # ---------- PUBLIC PROPERTIES ----------
+    # ------------------------------------- PUBLIC PROPERTIES --------------------------------------
 
     @property
     def contents(self) -> list[Any]:

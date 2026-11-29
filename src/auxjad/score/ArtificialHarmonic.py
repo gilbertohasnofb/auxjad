@@ -329,17 +329,6 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
             ^ \markup { III. }
 
         ..  figure:: ../_images/ArtificialHarmonic-gfhbSlQPlK.png
-
-    ..  error::
-
-        If another markup is attached to the harmonic note, trying to set the
-        :attr:`markup` property to ``None`` will raise an :exc:`Exception`:
-
-        >>> harm = auxjad.ArtificialHarmonic(r"<a d'>1")
-        >>> abjad.attach(abjad.Markup("test"), harm)
-        >>> harm.markup = "I."
-        >>> harm.markup = None
-        Exception: multiple indicators attached to client.
     """
 
     # -------------------------------------- CLASS VARIABLES ---------------------------------------
@@ -350,6 +339,7 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         "_direction",
         "_centre_markup",
         "_markup",
+        "_markup_object",
     )
 
     # ---------------------------------------- INITIALISER -----------------------------------------
@@ -374,6 +364,7 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         self.is_parenthesized = is_parenthesized
         self._direction = direction
         self.centre_markup = centre_markup
+        self._markup_object = None
         self.markup = markup
 
     # --------------------------------------- PUBLIC METHODS ---------------------------------------
@@ -509,18 +500,24 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         if markup is not None:
             if not isinstance(markup, str):
                 raise TypeError("'markup' must be 'str'")
+
+            if self._markup_object is not None and abjad.get.indicator(self, self._markup_object):
+                abjad.detach(self._markup_object, self)
+
             self._markup = markup
-            markup = abjad.Markup(
+            self._markup_object = abjad.Markup(
                 self._markup,
                 direction=self._direction,
             )
-            abjad.attach(markup, self)
+            abjad.attach(self._markup_object, self)
+
             if self._centre_markup:
                 self._attach_centre_markup()
             else:
                 self._detach_centre_markup()
+
         else:
+            if self._markup_object is not None and abjad.get.indicator(self, self._markup_object):
+                abjad.detach(self._markup_object, self)
             self._markup = markup
-            if abjad.get.indicator(self, abjad.Markup):
-                abjad.detach(abjad.Markup, self)
             self._detach_centre_markup()

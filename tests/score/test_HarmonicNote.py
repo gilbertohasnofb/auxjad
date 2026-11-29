@@ -1,5 +1,4 @@
 import abjad
-import pytest
 
 import auxjad
 
@@ -116,10 +115,16 @@ def test_HarmonicNote_08():
 
 def test_HarmonicNote_09():
     harm = auxjad.HarmonicNote(r"d''1")
-    abjad.attach(abjad.Markup("test"), harm)
+    abjad.attach(abjad.Markup("foobar"), harm)
     harm.markup = "III."
-    with pytest.raises(Exception):
-        harm.markup = None
+    assert abjad.lilypond(harm) == abjad.String.normalize(r"""
+        \once \override TextScript.parent-alignment-X = 0
+        \once \override TextScript.self-alignment-X = 0
+        \tweak style #'harmonic
+        d''1
+        ^ \markup { III. }
+        - \markup { foobar }
+    """)
 
 
 def test_HarmonicNote_10():

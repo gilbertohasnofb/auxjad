@@ -1,9 +1,43 @@
 Score gallery
 =============
 
-In this page you will find some scores of my recent compositions written using Auxjad and Abjad.
-Clicking on the score images will open the full scores as pdf files.
+This page features a selection of scores from my compositions, written using Auxjad and Abjad.
+Click on any score image to open the full score as a PDF.
 
+For more of my compositions, please visit https://gilberto-agostinho.com/.
+
+|
+|
+
+*oh tiempo tus piramides* (2026)
+###############################################
+
+**For piano and cello**
+
+|score oh tiempo tus piramides|
+
+|
+|
+
+*quietly come, quietly go* (2026)
+###############################################
+
+**For solo cimbalom**
+
+|score quietly come, quietly go|
+
+|
+|
+
+*things forgotten and things remembered* (2024)
+###############################################
+
+**For clavisimbalum**
+
+|score things forgotten and things remembered|
+
+|
+|
 
 *follow the well-worn path in the grass* (2021)
 ###############################################
@@ -97,6 +131,15 @@ Clicking on the score images will open the full scores as pdf files.
     <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1106396443&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/gilberto-agostinho" title="Gilberto Agostinho" target="_blank" style="color: #cccccc; text-decoration: none;">Gilberto Agostinho</a> · <a href="https://soundcloud.com/gilberto-agostinho/cartography-8" title="Cartography #8" target="_blank" style="color: #cccccc; text-decoration: none;">Cartography #8</a></div>
 
 
+
+.. |score oh tiempo tus piramides| image:: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/score-oh-tiempo-tus-piramides.png
+   :target: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/score-oh-tiempo-tus-piramides.pdf
+
+.. |score quietly come, quietly go| image:: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/score-quietly-come-quietly-go.png
+   :target: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/score-quietly-come-quietly-go.pdf
+
+.. |score things forgotten and things remembered| image:: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/score-things-forgotten-and-things-remembered.png
+   :target: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/score-things-forgotten-and-things-remembered.pdf
 
 .. |score follow the well-worn path in the grass| image:: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/score-follow-the-well-worn-path-in-the-grass.png
    :target: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/score-follow-the-well-worn-path-in-the-grass.pdf

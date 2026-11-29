@@ -34,6 +34,8 @@ test:
 	@$(PYTHON) -m pytest
 
 # Building documentation
+docs-clean:
+	$(MAKE) -C docs/ docs-clean
 docs-html:
 	$(MAKE) -C docs/ docs-html
 docs-release:

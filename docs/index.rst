@@ -57,6 +57,7 @@ simple examples showing some of the capabilities of this library.
     score_gallery/index
     api/index
 
+.. _`Auxjad Docs`: https://gilbertohasnofb.github.io/auxjad-docs
 .. _`Auxjad API`: https://gilbertohasnofb.github.io/auxjad-docs/api/index.html
 .. _`Auxjad Repository`: https://github.com/gilbertohasnofb/auxjad
 .. _`Examples of usage`: https://gilbertohasnofb.github.io/auxjad-docs/examples/index.html

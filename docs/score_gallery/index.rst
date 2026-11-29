@@ -1,10 +1,10 @@
 Score gallery
 =============
 
-In this page you will find some scores of my recent compositions written using Auxjad and Abjad.
-Clicking on the score images will open the full scores as pdf files.
+This page features a selection of scores from my compositions, written using Auxjad and Abjad.
+Click on any score image to open the full score as a PDF.
 
-For more scores of my compositions, please visit https://gilberto-agostinho.com/.
+For more of my compositions, please visit https://gilberto-agostinho.com/.
 
 |
 |

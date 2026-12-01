@@ -288,11 +288,11 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
 
         ..  figure:: ../_images/ArtificialHarmonic-nov336z64r.png
 
-    :attr:`centre_markup`:
+    :attr:`markup_is_centred`:
         When a markup expression is added to the harmonic note by using the
         :attr:`markup` optional keyword argument, it will be automatically
         centred above the note (as the main purpose of this markup is to show
-        string numbers). To disable this behaviour, set :attr:`centre_markup`
+        string numbers). To disable this behaviour, set :attr:`markup_is_centred`
         to ``False``. Compare:
 
         >>> harm1 = auxjad.ArtificialHarmonic(r"<a d'>1",
@@ -315,7 +315,7 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
 
         >>> harm2 = auxjad.ArtificialHarmonic(r"<a d'>1",
         ...                                   markup="III.",
-        ...                                   centre_markup=False,
+        ...                                   markup_is_centred=False,
         ...                                   )
         >>> abjad.show(harm2)
 
@@ -337,7 +337,7 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         "_style",
         "_is_parenthesized",
         "_direction",
-        "_centre_markup",
+        "_markup_is_centred",
         "_markup",
         "_markup_object",
     )
@@ -352,7 +352,7 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         style: str = "#'harmonic",
         is_parenthesized: bool = False,
         markup: str | None = None,
-        centre_markup: bool = True,
+        markup_is_centred: bool = True,
         direction: str | abjad.enums.VerticalAlignment = "up",
     ) -> None:
         super().__init__(*arguments, multiplier=multiplier, tag=tag)
@@ -363,7 +363,7 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         self.style = style
         self.is_parenthesized = is_parenthesized
         self._direction = direction
-        self.centre_markup = centre_markup
+        self.markup_is_centred = markup_is_centred
         self._markup_object = None
         self.markup = markup
 
@@ -398,24 +398,6 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         for indicator in abjad.get.indicators(self):
             abjad.attach(indicator, note)
         return note
-
-    # -------------------------------------- PRIVATE METHODS ---------------------------------------
-
-    def _attach_centre_markup(self) -> None:
-        r"""Attaches the centre markup tweaks."""
-        literal1 = abjad.LilyPondLiteral(r"\once \override TextScript.parent-alignment-X = 0")
-        literal2 = abjad.LilyPondLiteral(r"\once \override TextScript.self-alignment-X = 0")
-        abjad.attach(literal1, self)
-        abjad.attach(literal2, self)
-
-    def _detach_centre_markup(self) -> None:
-        r"""Detaches the centre markup tweaks."""
-        literal1 = abjad.LilyPondLiteral(r"\once \override TextScript.parent-alignment-X = 0")
-        literal2 = abjad.LilyPondLiteral(r"\once \override TextScript.self-alignment-X = 0")
-        if abjad.get.indicator(self, literal1):
-            abjad.detach(literal1, self)
-        if abjad.get.indicator(self, literal2):
-            abjad.detach(literal2, self)
 
     # ------------------------------------- PUBLIC PROPERTIES --------------------------------------
 
@@ -454,23 +436,6 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         abjad.tweak(self._note_heads[1]).style = self._style
 
     @property
-    def centre_markup(self) -> bool:
-        r"""
-        Tweaks the markup of the harmonic note head to be centred or not
-        as LilyPond doesn't centralises markups above note heads by default.
-        """
-        return self._centre_markup
-
-    @centre_markup.setter
-    def centre_markup(
-        self,
-        centre_markup: bool,
-    ) -> None:
-        if not isinstance(centre_markup, bool):
-            raise TypeError("'style' must be 'bool'")
-        self._centre_markup = centre_markup
-
-    @property
     def is_parenthesized(self) -> bool:
         r"""Whether the bottom note head is parenthesised or not."""
         return self._is_parenthesized
@@ -486,38 +451,3 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         self._note_heads[0].is_parenthesized = self._is_parenthesized
         if self._is_parenthesized:
             abjad.tweak(self._note_heads[0]).Parentheses__font_size = -3
-
-    @property
-    def markup(self) -> str:
-        r"""The markup of the harmonic note head."""
-        return self._markup
-
-    @markup.setter
-    def markup(
-        self,
-        markup: str,
-    ) -> None:
-        if markup is not None:
-            if not isinstance(markup, str):
-                raise TypeError("'markup' must be 'str'")
-
-            if self._markup_object is not None and abjad.get.indicator(self, self._markup_object):
-                abjad.detach(self._markup_object, self)
-
-            self._markup = markup
-            self._markup_object = abjad.Markup(
-                self._markup,
-                direction=self._direction,
-            )
-            abjad.attach(self._markup_object, self)
-
-            if self._centre_markup:
-                self._attach_centre_markup()
-            else:
-                self._detach_centre_markup()
-
-        else:
-            if self._markup_object is not None and abjad.get.indicator(self, self._markup_object):
-                abjad.detach(self._markup_object, self)
-            self._markup = markup
-            self._detach_centre_markup()

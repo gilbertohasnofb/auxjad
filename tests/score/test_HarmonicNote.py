@@ -157,12 +157,12 @@ def test_HarmonicNote_11():
     harm3 = auxjad.HarmonicNote(
         r"d''1",
         markup="III.",
-        centre_markup=True,
+        markup_is_centred=True,
     )
     harm4 = auxjad.HarmonicNote(
         r"d''1",
         markup="III.",
-        centre_markup=False,
+        markup_is_centred=False,
     )
     assert abjad.lilypond(harm1) == abjad.String.normalize(r"""
         \tweak style #'harmonic

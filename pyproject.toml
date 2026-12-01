@@ -1,14 +1,16 @@
 [build-system]
-requires = ["setuptools>=80.9.0", "wheel"]
+requires = ["setuptools>=80.9.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "auxjad"
 description = "Auxiliary classes and functions for Abjad."
 authors = [{name = "Gilberto Agostinho", email = "gilbertohasnofb@gmail.com"}]
-readme = "README.rst"
-license = {file = "LICENSE"}
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
+dependencies = ["abjad>=3.4,<3.5"]
 dynamic = ["version", "dependencies", "optional-dependencies"]
 keywords = [
     "auxjad",
@@ -22,7 +24,7 @@ keywords = [
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
-    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -32,20 +34,19 @@ classifiers = [
 ]
 
 [project.urls]
-homepage = "https://gilbertohasnofb.github.io/auxjad-docs/"
-source = "https://github.com/gilbertohasnofb/auxjad"
+Homepage = "https://gilbertohasnofb.github.io/auxjad-docs/"
+Source = "https://github.com/gilbertohasnofb/auxjad"
+Issues = "https://github.com/gilbertohasnofb/auxjad/issues"
 
 [tool.pytest.ini_options]
 pythonpath = "src"
 testpaths = "tests"
 
-[tool.setuptools]
-packages = ["auxjad"]
-package-dir = {"" = "src"}
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.setuptools.package-data]
-"*" = ["LICENSE", "README.rst"]
-"auxjad" = ["**/*"]
+auxjad = ["py.typed"]
 
 [tool.setuptools.dynamic]
 version = {attr = "auxjad._version.__version__"}
@@ -66,7 +67,6 @@ known_first_party = ["auxjad"]
 
 [tool.ruff]
 line-length = 100
-builtins = ["spark", "dbutils", "display"]
 
 [tool.ruff.lint]
 select = [

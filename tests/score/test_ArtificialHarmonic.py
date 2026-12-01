@@ -270,12 +270,12 @@ def test_ArtificialHarmonic_18():
     harm3 = auxjad.ArtificialHarmonic(
         r"<bf' ef''>1",
         markup="III.",
-        centre_markup=True,
+        markup_is_centred=True,
     )
     harm4 = auxjad.ArtificialHarmonic(
         r"<bf' ef''>1",
         markup="III.",
-        centre_markup=False,
+        markup_is_centred=False,
     )
     assert abjad.lilypond(harm1) == abjad.String.normalize(r"""
         <

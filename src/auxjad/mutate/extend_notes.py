@@ -3,7 +3,7 @@ import abjad
 from .. import get, mutate
 
 
-def _groupped_logical_ties(container) -> list:
+def _groupped_logical_ties(container: abjad.Container) -> list:
     r"""Selects logical ties with all consecutive rests."""
     groupped_logical_ties = []
     selection = abjad.Selection()

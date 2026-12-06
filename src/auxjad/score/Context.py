@@ -1,4 +1,5 @@
 import copy
+from typing import Any
 
 import abjad
 
@@ -21,12 +22,12 @@ class Context(abjad.Context):
         *args,
         **kwargs,
     ) -> None:
-        self._context_commands: list[str] = []
+        self._context_commands = []
         super().__init__(*args, **kwargs)
 
     # -------------------------------------- SPECIAL METHODS ---------------------------------------
 
-    def __copy__(self, *args):
+    def __copy__(self, *args) -> abjad.Context:
         """
         Shallow copies context.
 
@@ -42,7 +43,7 @@ class Context(abjad.Context):
 
     # -------------------------------------- PRIVATE METHODS ---------------------------------------
 
-    def _format_open_brackets_slot(self, bundle):
+    def _format_open_brackets_slot(self, bundle: abjad.LilyPondFormatBundle) -> tuple[Any]:
         indent = abjad.LilyPondFormatBundle.indent
         result = []
         if self.simultaneous:
@@ -112,7 +113,7 @@ class Context(abjad.Context):
     # ------------------------------------- PUBLIC PROPERTIES --------------------------------------
 
     @property
-    def context_commands(self):
+    def context_commands(self) -> list[str]:
         r"""
         Unordered set of LilyPond settings to be included in the context.
 

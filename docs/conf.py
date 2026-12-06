@@ -24,6 +24,7 @@ import sys
 import typing
 
 import pygments.styles
+from docutils import nodes
 from docutils.parsers.rst import Directive, directives
 from pygments.style import Style
 from pygments.styles import STYLE_MAP
@@ -41,6 +42,7 @@ from pygments.token import (
     String,
     Text,
 )
+from sphinx.application import Sphinx
 
 # appending ../src/auxjad to path
 sys.path.insert(
@@ -161,7 +163,7 @@ class PandaStyle(Style):
     }
 
 
-def pygments_monkeypatch_style(mod_name, cls):
+def pygments_monkeypatch_style(mod_name: str, cls: type[Style]) -> None:
     r"""Monkeypatch custom theme."""
     cls_name = cls.__name__
     mod = type(__import__("os"))(mod_name)
@@ -302,13 +304,13 @@ class HiddenDoctestDirective(Directive):
     final_argument_whitespace = True
     option_spec: typing.Dict[str, str] = {}
 
-    def run(self):
+    def run(self) -> list[nodes.Node]:
         r"""Execute the directive."""
         self.assert_has_content()
         return []
 
 
-def setup(app):
+def setup(app: Sphinx) -> None:
     r"""Setup directives."""
     app.add_directive("docs", HiddenDoctestDirective)
     # replacing abjad's todo custom directive with a regular warning

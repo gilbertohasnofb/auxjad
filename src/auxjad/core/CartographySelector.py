@@ -430,7 +430,7 @@ class CartographySelector:
     def rotate(
         self,
         *,
-        anticlockwise=False,
+        anticlockwise: bool = False,
     ) -> None:
         r"""
         A type of content transformation, it rotates all elements

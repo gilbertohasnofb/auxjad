@@ -351,7 +351,7 @@ def merge_partial_tuplets(
     if len(tuplets) <= 1:
         return
 
-    def _process_tuplets(tuplets):
+    def _process_tuplets(tuplets: abjad.Selection) -> None:
         for index in range(len(tuplets[:-1])):
             for upper_index in range(index, len(tuplets)):
                 if tuplets[index].multiplier == tuplets[upper_index].multiplier:

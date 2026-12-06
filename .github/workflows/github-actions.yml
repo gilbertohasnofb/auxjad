@@ -65,7 +65,7 @@ jobs:
         run: make setup
 
       - name: Unit tests
-        run: make test
+        run: make pytest
   
   build:
     runs-on: ubuntu-latest

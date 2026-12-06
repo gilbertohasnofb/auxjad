@@ -344,10 +344,10 @@ class LeafDynMaker(abjad.LeafMaker):
 
     def __call__(
         self,
-        pitches,
-        durations,
-        dynamics=None,
-        articulations=None,
+        pitches: list[abjad.Pitch],
+        durations: abjad.Duration | list[abjad.Duration],
+        dynamics: abjad.Dynamic | list[abjad.Dynamic] = None,
+        articulations: abjad.Articulation | list[abjad.Articulation] = None,
         *,
         omit_repeated_dynamics: bool = False,
         cyclic_dynamics: bool = False,

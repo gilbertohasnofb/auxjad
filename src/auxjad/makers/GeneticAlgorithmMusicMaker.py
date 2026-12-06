@@ -1149,8 +1149,8 @@ class GeneticAlgorithmMusicMaker:
 
     def _make_measure(
         self,
-        attack_points,
-        pitches,
+        attack_points: list,
+        pitches: list,
     ) -> None:
         r"""
         Converts a list of pitch and attack point individuals into a

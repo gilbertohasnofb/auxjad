@@ -412,7 +412,7 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
     @written_pitches.setter
     def written_pitches(
         self,
-        written_pitches,
+        written_pitches: tuple[str | abjad.Pitch] | list[str | abjad.Pitch],
     ) -> None:
         written_pitches_ = abjad.PitchSegment(written_pitches)
         if len(written_pitches_) != 2:

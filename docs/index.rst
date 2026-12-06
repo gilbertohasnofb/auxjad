@@ -28,7 +28,7 @@ Install Auxjad using::
 
     ~$ pip install auxjad
 
-Auxjad requires `Python`_ 3.10 to 3.13, `LilyPond`_ 2.24 or higher, and `Abjad`_ 3.4 (exact
+Auxjad requires `Python`_ 3.11 to 3.13, `LilyPond`_ 2.24 or higher, and `Abjad`_ 3.4 (exact
 version). Please note that Auxjad is **not compatible** with newer versions of Abjad.
 
 

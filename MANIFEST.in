@@ -1,6 +1,2 @@
-include LICENSE
-include MANIFEST.in
-include README.rst
-include setup.py
-recursive-include auxjad/ *
-recursive-exclude docs/ *
+include requirements*.txt
+global-exclude __pycache__ *.py[cod]

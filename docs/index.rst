@@ -7,8 +7,8 @@ Welcome to Auxjad's documentation
 
 Auxjad is a library of auxiliary classes and functions that extends Abjad (a Python API for building
 LilyPond scores) with tools for composers working with algorithmic and generative techniques. It
-provides tools for transforming musical containers and generating rhythmic and pitch material,
-along with other utilities that come up repeatedly when composing my own music in Abjad.
+provides tools for transforming musical containers and generating rhythmic and pitch material, along
+with other utilities that come up repeatedly when composing my own music in Abjad.
 
 Every class and function is documented with a docstring explaining its usage (also accessible via
 its ``__doc__`` attribute). Full documentation with examples is available on the `Auxjad Docs`_
@@ -28,18 +28,16 @@ Install Auxjad using::
 
     ~$ pip install auxjad
 
-Auxjad requires `Python 3.10`_ and `LilyPond 2.24`_ or later, as well as
-`Abjad 3.4`_. Please note that Auxjad is **not compatible** with newever
-versions of Abjad.
+Auxjad requires `Python`_ 3.10 to 3.13, `LilyPond`_ 2.24 or higher, and `Abjad`_ 3.4 (exact
+version). Please note that Auxjad is **not compatible** with newer versions of Abjad.
 
 
 Documentation
 =============
 
-Each member of this library is individually documented in the `Auxjad API`_
-page. In the `Score gallery`_ page, you will find examples of my own
-compositions created with these tools. The `Examples of usage`_ page contains
-simple examples showing some of the capabilities of this library.
+Each member of this library is individually documented in the `Auxjad API`_ page. In the
+`Score gallery`_ page, you will find examples of my own compositions created with these tools. The
+`Examples of usage`_ page contains simple examples showing some of the capabilities of this library.
 
 .. toctree::
     :hidden:
@@ -62,7 +60,7 @@ simple examples showing some of the capabilities of this library.
 .. _pip: https://pip.pypa.io/en/stable/
 .. _`Abjad 3.4`: https://abjad.github.io/
 .. _`LilyPond 2.24`: https://lilypond.org/
-.. _`Python 3.10`: https://www.python.org/
+.. _`Python`: https://www.python.org/
 
 .. |Auxjad banner| image:: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/auxjad-banner.png
    :target: https://github.com/gilbertohasnofb/auxjad

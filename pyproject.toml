@@ -61,7 +61,6 @@ ignore = ["E203", "ANN002", "ANN003", "ANN401"]
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"main.py" = ["D103"]
 "tests/**" = ["ANN", "D101", "D102", "D103", "D104", "D105"]
 
 [tool.pytest.ini_options]

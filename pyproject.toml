@@ -9,7 +9,7 @@ authors = [{name = "Gilberto Agostinho", email = "gilbertohasnofb@gmail.com"}]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.14"
 dynamic = ["version", "dependencies", "optional-dependencies"]
 keywords = [
     "auxjad",
@@ -22,9 +22,7 @@ keywords = [
     "abjad",
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -37,25 +35,9 @@ Homepage = "https://gilbertohasnofb.github.io/auxjad-docs/"
 Source = "https://github.com/gilbertohasnofb/auxjad"
 Issues = "https://github.com/gilbertohasnofb/auxjad/issues"
 
-[tool.pytest.ini_options]
-pythonpath = "src"
-testpaths = "tests"
-
-[tool.setuptools.packages.find]
-where = ["src"]
-
-[tool.setuptools.package-data]
-auxjad = ["py.typed"]
-
-[tool.setuptools.dynamic]
-version = {attr = "auxjad._version.__version__"}
-dependencies = {file = ["requirements.txt"]}
-optional-dependencies.dev = {file = ["requirements-dev.txt"]}
-optional-dependencies.test = {file = ["requirements-test.txt"]}
-
 [tool.black]
 line-length = 100
-target-version = ["py310", "py311", "py312", "py313"]
+target-version = ["py311", "py312", "py313"]
 
 [tool.isort]
 profile = "black"
@@ -66,17 +48,35 @@ known_first_party = ["auxjad"]
 
 [tool.ruff]
 line-length = 100
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
-    "E", "W", "F", "D101", "D102", "D103", "D104", "D105", "D201", "D202", "D204", "D207", "D208",
-    "D213", "D214", "D215", "D300", "D301", "D403", "D405", "D410", "D411", "D414",
+    "E", "W", "F", "ANN", "D101", "D102", "D103", "D104", "D105", "D201", "D202", "D204", "D207",
+    "D208", "D213", "D214", "D215", "D300", "D301", "D403", "D405", "D410", "D411", "D414",
 ]
-ignore = ["E203"]
+ignore = ["E203", "ANN401"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
 "main.py" = ["D103"]
-"tests/**" = ["D101", "D102", "D103", "D104", "D105"]
+"tests/**" = ["ANN", "D101", "D102", "D103", "D104", "D105"]
+
+[tool.pytest.ini_options]
+pythonpath = "src"
+testpaths = "tests"
+
+[tool.setuptools]
+include-package-data = true
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "auxjad._version.__version__"}
+dependencies = {file = ["requirements.txt"]}
+optional-dependencies.dev = {file = ["requirements-dev.txt"]}
+optional-dependencies.test = {file = ["requirements-test.txt"]}

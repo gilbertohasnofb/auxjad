@@ -1,7 +1,8 @@
 PYTHON := .venv/bin/python
 
-.PHONY: build black-check black-reformat checks clean docs-html docs-release isort-check \
-		sort-reformat reformat release release-website ruff-check ruff-fix setup pytest
+.PHONY: build build-check black-check black-reformat check clean docs-clean docs-html \
+		docs-release isort-check isort-reformat reformat release release-website ruff-check \
+		ruff-fix setup pytest
 
 # Setup
 .venv/.installed: requirements.txt requirements-dev.txt requirements-test.txt
@@ -26,7 +27,7 @@ ruff-check:
 	@$(PYTHON) -m ruff check .
 ruff-fix:
 	@$(PYTHON) -m ruff check --fix .
-checks: black-check  isort-check ruff-check
+check: black-check isort-check ruff-check
 reformat: black-reformat isort-reformat ruff-fix
 
 # Unit testing
@@ -59,9 +60,11 @@ clean:
 	rm -Rif .cache
 	rm -Rif build
 	rm -Rif dist
-build: setup
+build:
 	@$(PYTHON) -m build
+build-check:
+	@$(PYTHON) -m twine check --strict dist/*
 
 # Releasing
-release: checks pytest docs-release clean build release-website
+release: setup checks pytest docs-release clean build release-website
 	@$(PYTHON) -m twine upload dist/*.tar.gz

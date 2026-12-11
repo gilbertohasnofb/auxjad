@@ -82,5 +82,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
 
+      - name: Install dependencies
+        run: make setup
+
       - name: Build package
         run: make build
+      
+      - name: Check package
+        run: make build-check

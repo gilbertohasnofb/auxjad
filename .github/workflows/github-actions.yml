@@ -1,5 +1,5 @@
 name: Auxjad package
-run-name: Auxjad | Pull Request Checker | ${{ github.actor }}
+run-name: Auxjad | CI | ${{ github.actor }}
 
 on:
   push:

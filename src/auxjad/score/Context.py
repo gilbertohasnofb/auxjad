@@ -19,15 +19,15 @@ class Context(abjad.Context):
 
     def __init__(
         self,
-        *args,
-        **kwargs,
+        *args: Any,
+        **kwargs: Any,
     ) -> None:
         self._context_commands = []
         super().__init__(*args, **kwargs)
 
     # -------------------------------------- SPECIAL METHODS ---------------------------------------
 
-    def __copy__(self, *args) -> abjad.Context:
+    def __copy__(self, *args: Any) -> abjad.Context:
         """
         Shallow copies context.
 

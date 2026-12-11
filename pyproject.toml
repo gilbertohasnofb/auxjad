@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "auxjad"
 description = "Auxiliary classes and functions for Abjad."
 authors = [{name = "Gilberto Agostinho", email = "gilbertohasnofb@gmail.com"}]
-readme = "README.md"
+readme = "README.rst"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11,<3.14"
@@ -55,7 +55,7 @@ select = [
     "E", "W", "F", "ANN", "D101", "D102", "D103", "D104", "D105", "D201", "D202", "D204", "D207",
     "D208", "D213", "D214", "D215", "D300", "D301", "D403", "D405", "D410", "D411", "D414",
 ]
-ignore = ["E203", "ANN002", "ANN003", "ANN401"]
+ignore = ["E203", "ANN401"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

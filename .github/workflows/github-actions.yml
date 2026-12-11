@@ -1,5 +1,5 @@
 name: Auxjad package
-run-name: Auxjad | Pull Request Checker | ${{ github.actor }}
+run-name: Auxjad | CI | ${{ github.actor }}
 
 on:
   push:
@@ -82,5 +82,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
 
+      - name: Install dependencies
+        run: make setup
+
       - name: Build package
         run: make build
+      
+      - name: Check package
+        run: make build-check

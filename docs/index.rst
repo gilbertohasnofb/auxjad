@@ -12,7 +12,7 @@ with other utilities that come up repeatedly when composing my own music in Abja
 
 Every class and function is documented with a docstring explaining its usage (also accessible via
 its ``__doc__`` attribute). Full documentation with examples is available on the `Auxjad Docs`_
-website. Note that Auxjad requires `Abjad 3.4`_ and is not compatible with newer releases.
+website. Note that Auxjad requires `Abjad`_ 3.4 and is not compatible with newer releases.
 
 This library's code is available at the `Auxjad Repository`_ at GitHub.
 
@@ -58,8 +58,8 @@ Each member of this library is individually documented in the `Auxjad API`_ page
 .. _`Score gallery`: https://gilbertohasnofb.github.io/auxjad-docs/score_gallery/index.html
 
 .. _pip: https://pip.pypa.io/en/stable/
-.. _`Abjad 3.4`: https://abjad.github.io/
-.. _`LilyPond 2.24`: https://lilypond.org/
+.. _`Abjad`: https://abjad.github.io/
+.. _`LilyPond`: https://lilypond.org/
 .. _`Python`: https://www.python.org/
 
 .. |Auxjad banner| image:: https://raw.githubusercontent.com/gilbertohasnofb/auxjad/main/assets/auxjad-banner.png

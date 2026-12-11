@@ -1,3 +1,5 @@
+from typing import Any
+
 import abjad
 
 from ._HarmonicParent import _HarmonicParent
@@ -346,7 +348,7 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
 
     def __init__(
         self,
-        *arguments,
+        *args: Any,
         multiplier: abjad.typings.DurationTyping | None = None,
         tag: abjad.Tag | None = None,
         style: str = "#'harmonic",
@@ -355,7 +357,7 @@ class ArtificialHarmonic(abjad.Chord, _HarmonicParent):
         markup_is_centred: bool = True,
         direction: str | abjad.enums.VerticalAlignment = "up",
     ) -> None:
-        super().__init__(*arguments, multiplier=multiplier, tag=tag)
+        super().__init__(*args, multiplier=multiplier, tag=tag)
         if len(self.written_pitches) != 2:
             raise ValueError(
                 "'ArtificialHarmonic' requires exactly two 'written_pitches' for initialisation"

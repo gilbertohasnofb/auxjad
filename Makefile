@@ -1,7 +1,23 @@
 PYTHON := .venv/bin/python
 
-.PHONY: build black-check black-reformat checks clean docs-html docs-release isort-check \
-		sort-reformat reformat release release-website ruff-check ruff-fix setup pytest
+.PHONY: black-check \
+		black-reformat \
+		build \
+		build-check \
+		check \
+		clean \
+		docs-clean \
+		docs-html \
+		docs-release \
+		isort-check \
+		isort-reformat \
+		pytest \
+		reformat \
+		release \
+		release-website \
+		ruff-check \
+		ruff-fix \
+		setup
 
 # Setup
 .venv/.installed: requirements.txt requirements-dev.txt requirements-test.txt
@@ -26,7 +42,7 @@ ruff-check:
 	@$(PYTHON) -m ruff check .
 ruff-fix:
 	@$(PYTHON) -m ruff check --fix .
-checks: black-check  isort-check ruff-check
+check: black-check isort-check ruff-check
 reformat: black-reformat isort-reformat ruff-fix
 
 # Unit testing
@@ -53,15 +69,14 @@ release-website: docs-html
 
 # Building library
 clean:
-	find . -type f -name "*.pyc" -delete
-	find . -type d -name "__pycache__" -delete
-	rm -Rif *.egg-info/
-	rm -Rif .cache
-	rm -Rif build
-	rm -Rif dist
-build: setup
+	find . -type f -name "*.pyc" -not -path "./.venv/*" -delete
+	find . -type d -name "__pycache__" -not -path "./.venv/*" -exec rm -rf {} +
+	rm -rf *.egg-info .cache build dist
+build:
 	@$(PYTHON) -m build
+build-check:
+	@$(PYTHON) -m twine check --strict dist/*
 
 # Releasing
-release: checks pytest docs-release clean build release-website
+release: setup check pytest docs-release clean build release-website
 	@$(PYTHON) -m twine upload dist/*.tar.gz

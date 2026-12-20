@@ -18,7 +18,7 @@ docs-clean:
 docs-images:
 	rm -Rif $(SOURCEDIR)/_images/
 	mkdir -p $(SOURCEDIR)/_images/lilypond-files/
-	mkdir $(SOURCEDIR)/_logs/
+	mkdir -p $(SOURCEDIR)/_logs/
 	$(PYTHON) ./image-generator.py
 	for f in `ls $(SOURCEDIR)/_images/lilypond-files/*.ly`; \
 		do \
@@ -44,7 +44,7 @@ docs-images:
 
 docs-html:
 	@$(SPHINXBUILD) -M html "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
-	$(OPEN) ./_build/html/index.html
+	$(if $(OPEN),$(OPEN) ./_build/html/index.html)
 
 docs-latex:
 	@$(SPHINXBUILD) -M latex "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)

@@ -56,14 +56,14 @@ docs-html:
 	$(MAKE) -C docs/ docs-html
 docs-release:
 	$(MAKE) -C docs/ docs-release
-release-website: docs-html
+release-website: docs-release
 	rm -Rf auxjad-docs/
 	git clone https://github.com/gilbertohasnofb/auxjad-docs auxjad-docs
 	rsync -rtv --delete --exclude=.git --exclude=README.rst docs/_build/html/ auxjad-docs/ && \
 	cd auxjad-docs && \
 	touch .nojekyll && \
 	git add -A && \
-	git commit -m "Update docs" && \
+	(git diff --cached --quiet || git commit -m "Update docs") && \
 	git push -u origin main
 	rm -Rf auxjad-docs/
 
@@ -72,11 +72,12 @@ clean:
 	find . -type f -name "*.pyc" -not -path "./.venv/*" -delete
 	find . -type d -name "__pycache__" -not -path "./.venv/*" -exec rm -rf {} +
 	rm -rf *.egg-info .cache build dist
-build:
+build: clean setup
 	@$(PYTHON) -m build
-build-check:
+build-check: build
 	@$(PYTHON) -m twine check --strict dist/*
 
 # Releasing
-release: setup check pytest docs-release clean build release-website
+release: setup check pytest build
 	@$(PYTHON) -m twine upload dist/*.tar.gz
+	$(MAKE) release-website

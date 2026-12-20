@@ -66,7 +66,7 @@ jobs:
 
       - name: Unit tests
         run: make pytest
-  
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -82,11 +82,5 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
 
-      - name: Install dependencies
-        run: make setup
-
-      - name: Build package
-        run: make build
-      
-      - name: Check package
+      - name: Install dependencies, build and check package
         run: make build-check
